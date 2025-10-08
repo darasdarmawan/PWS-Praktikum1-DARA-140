@@ -12,6 +12,43 @@
     <div id="tampilan"></div>
     <hr>
 
+    <script>
+        $("#formLokasi").on("submit", function(e){
+            e.preventDefault();
+            const lokasi = $("#inputLokasi").val();
+            const urlapi = `http://api.weatherapi.com/v1/current.json?key=9075fde86a2d419986b63959250810&q=${encodeURIComponent(lokasi)}&aqi=no`;
+        
+        $("#tampilan").html("Loading...");
+
+            $.ajax({
+                url: urlapi,
+                method: "GET",
+                success: function(data){
+                    let negara = data.location.country || "";
+                    let provinsi = data.location.region || "";
+                    let kecamatan = data.location.name || "";
+                    let suhu = data.current.temp_c || "";
+                    let longitude = data.location.lon || "";
+                    let latitude = data.location.lat || "";
+
+                    $("#tampilan").html(`
+                        <b>Lokasi:</b> ${lokasi}<br>
+                        <b>Negara:</b> ${negara}<br>
+                        <b>Provinsi:</b> ${provinsi}<br>
+                        <b>Kecamatan:</b> ${kecamatan}<br>
+                        <b>Suhu:</b> ${suhu} °C<br>
+                        <b>Longitude:</b> ${longitude}<br>
+                        <b>Latitude:</b> ${latitude}
+                    `);
+                },
+                error: function(error){
+                    $("#tampilan").html("Data tidak ditemukan atau terjadi kesalahan.");
+                }
+            });
+        });
+           
+    </script>
+
     
 </body>
 </html>
